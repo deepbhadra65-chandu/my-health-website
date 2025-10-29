@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Health Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <h1>Health Monitor</h1>
+        <button onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Profile Section -->
+        <div class="card">
+            <h2>My Profile</h2>
+            
+            <label>Name:</label>
+            <input type="text" id="name" placeholder="Your full name">
+            
+            <label>Age:</label>
+            <input type="number" id="age" placeholder="Your age">
+            
+            <label>Gender:</label>
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <label>Height (cm):</label>
+            <input type="number" id="height" placeholder="Height in centimeters">
+            
+            <label>Weight (kg):</label>
+            <input type="number" id="weight" placeholder="Weight in kilograms">
+            
+            <label>Heart Rate (BPM):</label>
+            <input type="number" id="bpm" placeholder="Beats per minute">
+            <small>💡 How to measure: Place 2 fingers on wrist, count beats for 30 seconds, multiply by 2</small>
+            
+            <button onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <!-- Health Metrics (Hidden until profile saved) -->
+        <div class="card" id="metrics-section" style="display: none;">
+            <h2>Your Health Metrics</h2>
+            <div id="metrics-display"></div>
+        </div>
+
+        <!-- Daily Routine (Hidden until profile saved) -->
+        <div class="card" id="routine-section" style="display: none;">
+            <h2>Your Daily Routine</h2>
+            <div id="routine-display"></div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+
+        <!-- Chatbot Button (floating in corner) -->
+    <button id="chatbot-btn" class="chatbot-button">💬</button>
+
+    <!-- Chatbot Sidebar -->
+    <div id="chatbot-sidebar" class="chatbot-sidebar">
+        <!-- Chatbot Header -->
+        <div class="chatbot-header">
+            <h3>Health Assistant</h3>
+            <button onclick="closeChatbot()" class="close-btn">✕</button>
+        </div>
+        
+        <!-- Chatbot Animation Video -->
+        <video id="chatbot-video" class="chatbot-video" muted playsinline style="display: none;">
+            <source src="videos/chatbot-animation.mp4" type="video/mp4">
+        </video>
+        
+        <!-- Chat Messages Area -->
+        <div id="chat-messages" class="chat-messages">
+            <div class="bot-message">
+                Hello! I'm your Health Assistant. How can I help you today?
+            </div>
+        </div>
+        
+        <!-- Chat Input -->
+        <div class="chat-input-container">
+            <input type="text" id="chat-input" placeholder="Type your question..." 
+                   onkeypress="if(event.key==='Enter'){sendMessage();}">
+            <button onclick="sendMessage()">Send</button>
+        </div>
+    </div>
+
+    <!-- Overlay (darkens background) -->
+    <div id="chatbot-overlay" class="chatbot-overlay" onclick="closeChatbot()"></div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
